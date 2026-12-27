@@ -186,3 +186,16 @@ mod test_simd {
     }
 }
  */
+
+#[test]
+#[allow(clippy::op_ref)] // Exercise the reference implementations explicitly.
+fn scale_a_borrowed_vector() {
+    let v = geo_nd::FArray::<f32, 3>::from([2., 4., 6.]);
+    let scale = 2.0;
+    assert_eq!(&v * scale, v * scale);
+    assert_eq!(&v * &scale, v * scale);
+    assert_eq!(&v / scale, v / scale);
+    assert_eq!(&v / &scale, v / scale);
+    let pair = geo_nd::FArray::<f64, 2>::from([1., -1.]);
+    assert_eq!(&pair * 0.5, pair * 0.5);
+}
