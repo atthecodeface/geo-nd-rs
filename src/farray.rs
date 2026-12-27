@@ -63,6 +63,21 @@ macro_rules! farray_mul_div_traits {
             }
         }
 
+        // Borrowed vectors use the same component-wise operations as owned ones.
+        impl std::ops::$trait_op<$f> for &$ty {
+            type Output = $ty;
+            fn $fn_op(self, other: $f) -> $ty {
+                (*self) $op other
+            }
+        }
+
+        impl std::ops::$trait_op<&$f> for &$ty {
+            type Output = $ty;
+            fn $fn_op(self, other: &$f) -> $ty {
+                (*self) $op (*other)
+            }
+        }
+
         // Mul/Div by  & $f  for Self
         impl <'a> std::ops::$trait_op<&'a $f> for $ty {
             type Output = $ty;
